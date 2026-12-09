@@ -9,6 +9,7 @@ Standalone Python implementations of the laboratory experiments. Run the scripts
 | 3: architecture costs | [lab03/src/lab3.py](lab03/src/lab3.py) | [lab03/report.md](lab03/report.md) |
 | 4: data pipeline and quality | [lab04/run.py](lab04/run.py) | [lab04/REPORT.md](lab04/REPORT.md) |
 | 5: frameworks and automatic differentiation | [lab05/lab05.py](lab05/lab05.py) | [lab05/REPORT_UA.md](lab05/REPORT_UA.md) |
+| 9: CPU benchmarking and acceleration | [lab09/benchmark.py](lab09/benchmark.py) | [lab09/REPORT.md](lab09/REPORT.md) |
 
 ## Lab 1
 

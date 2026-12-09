@@ -1,0 +1,10 @@
+# Lab 9 benchmark protocol
+
+Denys Rybka · 71661
+
+- Run on CPU, plugged in for laptop measurements, with other workloads closed. Record CPU, affinity, software versions, model hashes and seed. Use float32 NCHW inputs with the same values and weights for both runtimes. Check logits before timing.
+- Measure a new process per runtime, batch size, thread count and repeat. Record setup (checkpoint or session load) and first inference separately. Python import and input generation precede setup. OS file caches can carry across processes.
+- Use PyTorch eval and inference mode and ONNX Runtime CPUExecutionProvider in sequential mode with graph optimizations enabled. Set intra-op threads explicitly and inter-op threads to one. Time synchronous calls with perf_counter_ns, including runtime dispatch and returned output, with inputs prepared before timing.
+- Run seven paired repeats with 30 warm-up calls and 300 timed calls per process. Counterbalance runtime order by repeat. Sweep batch sizes 1, 8, 32, 64 at one thread and threads 1, 2, 4 at batch 1. Compute p50, p95 and p99 separately per repeat and report their medians. Compute samples/second as total samples divided by summed call time. Resample paired repeat-level p50 ratios for a percentile bootstrap interval and report the individual ranges. Ratios above 1 favor ONNX Runtime. Intervals are descriptive for this machine.
+- Measure FP32 1024×1024 matrix multiplication and a 64 MiB vector addition at one thread. Use 2N³ FLOPs and 3N²×4 compulsory bytes for matmul and one FLOP plus 12 bytes per vector element for addition. These are idealized traffic estimates. Derive the roofline ridge from supplied sustained bandwidth and peak FP32 compute. Label the default as an empirical proxy from these kernels when hardware ceilings are unavailable. Plot achieved GFLOP/s versus arithmetic intensity.
+- Estimate energy and carbon for each runtime over equal-length inference windows using CodeCarbon, with fixed batch and threads and an explicitly supplied country. Record sample count, elapsed time, kWh, CO2e and energy per sample. Energy results depend on the machine, power model and grid intensity.

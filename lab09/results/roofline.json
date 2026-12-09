@@ -1,0 +1,23 @@
+{
+  "kernels": [
+    {
+      "kernel": "matmul",
+      "intensity": 170.66666666666666,
+      "gflops": 92.84946244183624,
+      "gbps": 0.5440398189951342,
+      "classification": "compute-bound"
+    },
+    {
+      "kernel": "vector add",
+      "intensity": 0.08333333333333333,
+      "gflops": 2.527806873641719,
+      "gbps": 30.333682483700628,
+      "classification": "memory-bound"
+    }
+  ],
+  "peak_gflops": 92.84946244183624,
+  "bandwidth_gbps": 30.333682483700628,
+  "peak_source": "measured matmul proxy",
+  "bandwidth_source": "measured vector-add proxy",
+  "ridge": 3.060936056534764
+}

@@ -1,0 +1,1 @@
+Substitute trained with Lab 7 compact CNN, seed 71661, three epochs. Fashion-MNIST test accuracy: 83.9300%
