@@ -53,3 +53,28 @@ Both runtime windows used batch 32, one intra-op thread, and the CodeCarbon Pola
 The modeled energy totals were similar across the two ten-second windows. ONNX Runtime processed about 4.1 times as many samples in that time, lowering the estimated energy per sample by about 76% in this run.
 
 See [protocol](PROTOCOL.md), [raw trials](results/trials.json), [summary CSV](results/summary.csv) and [environment metadata](results/environment.json).
+
+## Windows laptop reference run
+
+The uploaded Windows laptop run used the same reference CNN and matching model hashes as the cloud run. It includes 84 trials and 25,200 timed calls. The laptop reported an Intel Family 6 Model 186 CPU, and the benchmark recorded Python 3.11.8. The Lab 8 CNN measurements remain pending.
+
+| Batch | Threads | PyTorch p50 / p95 / p99 (ms) | ONNX Runtime p50 / p95 / p99 (ms) | PyTorch / ORT samples/s | ORT speedup (95% interval) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0.077 / 0.101 / 0.145 | 0.055 / 0.059 / 0.074 | 12,089 / 17,996 | 1.61× [1.38, 2.22] |
+| 8 | 1 | 0.482 / 0.535 / 0.702 | 0.082 / 0.091 / 0.108 | 16,244 / 95,267 | 5.88× [4.93, 5.97] |
+| 32 | 1 | 1.388 / 1.838 / 1.938 | 0.251 / 0.320 / 0.435 | 21,793 / 121,602 | 5.54× [5.45, 5.64] |
+| 64 | 1 | 4.854 / 9.140 / 9.439 | 0.511 / 1.066 / 1.382 | 11,572 / 93,132 | 5.78× [5.46, 9.92] |
+| 1 | 2 | 0.269 / 0.392 / 0.524 | 0.041 / 0.050 / 0.057 | 3,565 / 23,618 | 6.75× [6.52, 6.80] |
+| 1 | 4 | 0.336 / 0.611 / 0.783 | 0.072 / 0.102 / 0.138 | 2,700 / 13,654 | 7.11× [4.12, 7.98] |
+
+At batch 1 with one thread, median model setup took 15.12 ms in PyTorch and 16.32 ms in ONNX Runtime. The median first inference took 57.02 ms and 0.77 ms, respectively. Both runtimes reached their highest measured one-thread throughput at batch 32. The faster runtime at batch 1 is consistent across the cloud and laptop runs. The ratios differ across machines and software environments.
+
+![Laptop latency percentiles, batch throughput and thread scaling](laptop_reference_results/scaling.png)
+
+The laptop roofline used measured proxies of 74.87 GFLOP/s and 17.35 GB/s, with a ridge at 4.32 FLOP/byte. Matrix multiplication was compute-bound at 170.67 FLOP/byte. Vector addition was memory-bound at 0.083 FLOP/byte.
+
+![Laptop roofline and measured kernel positions](laptop_reference_results/roofline.png)
+
+CodeCarbon estimated 0.000228 kWh and 0.000134 kg CO₂e for PyTorch and 0.000223 kWh and 0.000131 kg CO₂e for ONNX Runtime. In the 30-second windows at batch 32 and one thread, the engines processed 648,032 and 3,810,688 samples, respectively. Estimated energy per sample was 1.268 mJ for PyTorch and 0.2105 mJ for ONNX Runtime. Each value comes from one modeled window using the Poland grid-intensity scenario.
+
+[Laptop environment](laptop_reference_results/environment.json) · [Summary CSV](laptop_reference_results/summary.csv) · [Compressed raw trials](laptop_reference_results/trials.json.gz) · [Roofline data](laptop_reference_results/roofline.json) · [Energy CSV](laptop_reference_results/energy.csv)
