@@ -1,14 +1,17 @@
 # ML systems labs
 
-Standalone Python implementations of the laboratory experiments. Run the scripts from the working directories shown below; explanations and saved results are available in the Markdown and PDF reports.
+Python implementations, run instructions, and reports for the machine learning systems laboratories.
 
-| Lab | Python entry point | Report |
+| Lab | Entry point or instructions | Report |
 |---|---|---|
 | 1: baseline classifiers | [lab01/src/main.py](lab01/src/main.py) | [lab01/report.md](lab01/report.md) |
 | 2: neural network from scratch | [lab02/lab2.py](lab02/lab2.py) | [lab02/report.md](lab02/report.md) |
 | 3: architecture costs | [lab03/src/lab3.py](lab03/src/lab3.py) | [lab03/report.md](lab03/report.md) |
 | 4: data pipeline and quality | [lab04/run.py](lab04/run.py) | [lab04/REPORT.md](lab04/REPORT.md) |
 | 5: frameworks and automatic differentiation | [lab05/lab05.py](lab05/lab05.py) | [lab05/REPORT_UA.md](lab05/REPORT_UA.md) |
+| 6: training pipelines and project proposal | [Run Lab 6](lab06/README.md) | [Report](lab06/report.md) · [Project proposal](lab06/proposal.md) |
+| 7: pruning and distillation | [Run Lab 7](lab07/README.md) | [Report](lab07/report.md) |
+| 8: model export | — | Artifact and report pending |
 | 9: CPU benchmarking and acceleration | [lab09/benchmark.py](lab09/benchmark.py) | [lab09/REPORT.md](lab09/REPORT.md) |
 | 10: Deployment and MLOps | [lab10/README.md](lab10/README.md) | [lab10/REPORT.md](lab10/REPORT.md) |
 
@@ -72,3 +75,10 @@ python lab05.py
 ```
 
 Includes a scalar automatic-differentiation engine, gradient checks against PyTorch and finite differences, five-run training benchmarks on make_moons, eager versus traced inference, and tensor contiguity measurements. See [lab05/README.md](lab05/README.md), [the notebook](lab05/lab05.ipynb), and [the Ukrainian report](lab05/REPORT_UA.md). Saved measurements and the training plot are included; environment.txt records the tested dependency versions.
+
+## Labs 6–10
+
+- **Lab 6** covers training pipelines, checkpointing, experiment tracking, and the individual project proposal. [Run instructions](lab06/README.md)
+- **Lab 7** compares pruning and knowledge distillation on Fashion-MNIST. [Run instructions and results](lab07/README.md)
+- **Lab 9** compares PyTorch and ONNX Runtime. The report includes both cloud and Windows laptop measurements using the reference CNN. [Run instructions](lab09/README.md) · [Windows laptop results](lab09/REPORT.md#windows-laptop-reference-run)
+- **Lab 10** serves that reference CNN through FastAPI and includes CI, Locust load tests, and drift monitoring. [Run instructions](lab10/README.md) · [CI run history](https://github.com/C0ns1gl1ere/ml-systems-labs/actions/workflows/lab10.yml)
